@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DingLab 베타 미리보기</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="DingLab 베타 미리보기. 로그인, 워크스페이스 선택, 서비스 런처, DingCrew 화면 틀을 순서대로 눌러 보는 클릭형 화면 시연 페이지다. 브라우저 창 모양의 틀 안에 실제로 그려진 화면이 PC와 모바일 폭으로 보이고, 버튼을 누르면 다음 화면으로 넘어간다. 데이터는 가상의 샘플이다. 프로토타입, 데모 사이트, 화면 미리보기라고도 부른다.">
+<style>
+  /* 배치: 위에 한 줄 소개 → 번호가 붙은 화면 순서 → 브라우저 창 모양의 무대(제품 화면) → 되는 것 / 안 되는 것 두 칸 */
+  :root {
+    --paper: #f1f4f9;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --muted: #566175;
+    --line: #d9e0ea;
+    --accent: #4f46e5;
+    --accent-soft: #eceefe;
+    --note: #92400e;
+    --note-soft: #fff4dc;
+    --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0b1120;
+      --panel: #131c2e;
+      --ink: #e6ebf3;
+      --muted: #9aa7bb;
+      --line: #27344a;
+      --accent: #8b93fb;
+      --accent-soft: #1f2450;
+      --note: #fcd34d;
+      --note-soft: #33260a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0b1120;
+    --panel: #131c2e;
+    --ink: #e6ebf3;
+    --muted: #9aa7bb;
+    --line: #27344a;
+    --accent: #8b93fb;
+    --accent-soft: #1f2450;
+    --note: #fcd34d;
+    --note-soft: #33260a;
+    color-scheme: dark;
+  }
+  @font-face {
+    font-family: "Pretendard Variable";
+    src: url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2");
+    font-weight: 45 920;
+    font-display: swap;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 40px; display: grid; gap: 18px; }
+
+  .masthead { display: grid; gap: 6px; }
+  .brand { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 24px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
+  .brand i { font-style: normal; color: var(--accent); }
+  .brand .kind { font-size: 13px; font-weight: 650; letter-spacing: 0; padding: 3px 9px; border-radius: 999px; background: var(--note-soft); color: var(--note); }
+  .lede { margin: 0; max-width: 62ch; color: var(--muted); text-wrap: pretty; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .step {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+    text-align: left; cursor: pointer;
+  }
+  .step:hover { border-color: var(--accent); }
+  .step .num {
+    flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--paper); color: var(--muted); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .step .label { min-width: 0; font-weight: 650; overflow-wrap: anywhere; }
+  .step[aria-current="step"] { border-color: var(--accent); background: var(--accent-soft); }
+  .step[aria-current="step"] .num { background: var(--accent); color: var(--panel); }
+
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .views { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .chip {
+    padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: transparent;
+    font-size: 13px; color: var(--muted); cursor: pointer;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 600; }
+  .device { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+  .device button { padding: 4px 12px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; color: var(--muted); cursor: pointer; }
+  .device button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+
+  .stage { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+  .chrome { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .dots { display: inline-flex; gap: 6px; flex: none; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .addr {
+    display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+    padding: 4px 10px; border-radius: 7px; background: var(--paper); font-size: 12.5px;
+  }
+  .addr-tag { flex: none; padding: 1px 6px; border-radius: 4px; background: var(--note-soft); color: var(--note); font-size: 11px; font-weight: 650; }
+  .addr-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); color: var(--muted); }
+  .viewport { position: relative; overflow: hidden; background: #f8fafc; }
+  .viewport iframe { display: block; border: 0; background: #f8fafc; transform-origin: 0 0; }
+
+  .tip { margin: 0; color: var(--muted); font-size: 14px; }
+  .tip b { color: var(--ink); font-weight: 650; }
+
+  .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .scope > div { min-width: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .scope h2 { margin: 0 0 8px; font-size: 15px; font-weight: 700; text-wrap: balance; }
+  .scope ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); font-size: 14px; }
+  .scope .not h2 { color: var(--note); }
+
+  footer { color: var(--muted); font-size: 12.5px; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 20px 16px 32px; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scope { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <h1 class="brand"><span>dinglab<i>.</i></span><span class="kind">베타 미리보기</span></h1>
+    <p class="lede">지금까지 만든 화면을 실제로 그려지는 모습 그대로 눌러 볼 수 있습니다. 화면 속 이름과 수치는 모두 가상의 샘플이고, 로그인과 저장은 아직 연결되지 않았습니다.</p>
+  </header>
+
+  <nav class="steps" id="steps" aria-label="화면 순서"></nav>
+
+  <div class="bar">
+    <div class="views" id="views" role="group" aria-label="이 화면의 다른 상태"></div>
+    <div class="device" role="group" aria-label="화면 폭">
+      <button type="button" id="mode-pc" data-mode="pc">PC</button>
+      <button type="button" id="mode-mobile" data-mode="mobile">모바일</button>
+    </div>
+  </div>
+
+  <section class="stage" aria-label="제품 화면">
+    <div class="chrome">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="addr"><span class="addr-tag" id="addr-tag">예정 주소</span><span class="addr-path" id="addr-path"></span></span>
+    </div>
+    <div class="viewport" id="viewport"></div>
+  </section>
+
+  <p class="tip" id="tip"></p>
+
+  <section class="scope" aria-label="미리보기의 범위">
+    <div>
+      <h2>이 미리보기에서 볼 수 있는 것</h2>
+      <ul>
+        <li>로그인 화면, 정보가 맞지 않을 때와 로그아웃한 뒤의 안내</li>
+        <li>소속된 워크스페이스 목록과 선택</li>
+        <li>서비스 런처: 서비스 열기, 켜기와 확인, 준비 중 표시, 접근 권한이 없을 때의 안내</li>
+        <li>DingCrew의 화면 틀: 메뉴, 지표 카드, 캠페인 카드, 상태 배지, 표</li>
+        <li>PC와 모바일 폭에서의 배치</li>
+      </ul>
+    </div>
+    <div class="not">
+      <h2>아직 안 되는 것</h2>
+      <ul>
+        <li>실제 로그인과 회원 가입</li>
+        <li>입력한 내용의 저장</li>
+        <li>워크스페이스 만들기, 사업자 등록, 구성원 초대 화면</li>
+        <li>DingCrew의 업무 기능: 클라이언트, 캠페인, 체험단, 청구와 정산</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>기준일 2026-12-12 · 화면 속 회사와 사람, 금액은 모두 가상의 샘플입니다.</footer>
+</div>
+
+<script>
+(function () {
+  var STEPS = [
+    { key: "login", label: "로그인", views: [
+      { id: "login", name: "기본", addr: "/login", tip: "<b>눌러 보기</b> 이메일과 비밀번호에 아무 값이나 넣고 로그인을 누르면 다음 화면으로 넘어갑니다." },
+      { id: "login-error", name: "정보가 맞지 않을 때", addr: "/login", tip: "로그인 정보가 맞지 않으면 어느 쪽이 틀렸는지 밝히지 않고 이렇게 알려 줍니다." },
+      { id: "login-signedout", name: "로그아웃한 뒤", addr: "/login", tip: "어느 화면에서든 로그아웃을 누르면 이 화면으로 돌아옵니다." }
+    ] },
+    { key: "select", label: "워크스페이스 선택", views: [
+      { id: "select", name: "여러 곳에 소속", addr: "/select", tip: "<b>눌러 보기</b> 워크스페이스를 고르면 그곳의 서비스 런처로 갑니다. 고르는 곳마다 다음 화면이 다릅니다." }
+    ] },
+    { key: "launcher", label: "서비스 런처", views: [
+      { id: "launcher", name: "사용 중", addr: "/dingdong-studio", tip: "<b>눌러 보기</b> DingCrew의 열기를 누르면 DingCrew로 넘어갑니다. DingScout는 준비 중이라 켤 수 없습니다." },
+      { id: "launcher-w3", name: "처음 설정", addr: "/sample-commerce", tip: "<b>눌러 보기</b> 아직 켜지 않은 서비스는 소유자와 관리자가 켤 수 있습니다. 켜기를 눌러 보세요." },
+      { id: "launcher-w3-confirm", name: "켜기 확인", addr: "/sample-commerce", tip: "<b>눌러 보기</b> 켜기 전에 한 번 확인합니다. 서비스 켜기나 취소를 눌러 보세요." },
+      { id: "launcher-w3-enabled", name: "켠 뒤", addr: "/sample-commerce", tip: "서비스를 켜면 바로 열 수 있고, 켠 사람에게 그 서비스의 관리자 권한이 함께 생깁니다." },
+      { id: "launcher-w2", name: "구성원", addr: "/long-name-workspace-sample-0123456789", tip: "접근 권한이 있는 구성원에게도 서비스가 열기로 보입니다. 이름이 긴 워크스페이스에서 줄이 어떻게 바뀌는지도 볼 수 있습니다." },
+      { id: "launcher-w4", name: "접근 권한 없음", addr: "/sample-commerce-2", tip: "접근 권한이 없는 구성원에게는 열기 대신 안내가 보입니다." }
+    ] },
+    { key: "crew", label: "DingCrew", views: [
+      { id: "crew", name: "화면 틀", addr: "DingCrew · /dingdong-studio", tip: "DingCrew 화면의 틀과 표, 카드의 모양을 보여 주는 디자인 미리보기입니다. 업무 기능은 아직 없습니다." },
+      { id: "crew-home", name: "지금의 홈", addr: "DingCrew · /", tag: "지금 있는 주소", tip: "지금 DingCrew에 들어가면 실제로 보이는 화면입니다. 로그인과 업무 기능이 연결되면 바뀝니다." }
+    ] }
+  ];
+  var SIZE = { pc: { w: 1280, h: 800 }, mobile: { w: 390, h: 760 } };
+
+  // 게시하는 곳에 따라 빼는 화면 — capture.mjs 가 채운다 (공개 게시에서는 개발 중인 내부 상태가 적힌 화면을 뺀다)
+  var HIDDEN = "crew-home".split(",");
+  STEPS.forEach(function (step) { step.views = step.views.filter(function (view) { return HIDDEN.indexOf(view.id) < 0; }); });
+
+  var byId = {};
+  STEPS.forEach(function (step) { step.views.forEach(function (view) { byId[view.id] = { step: step, view: view }; }); });
+
+  var stepsEl = document.getElementById("steps");
+  var viewsEl = document.getElementById("views");
+  var viewport = document.getElementById("viewport");
+  var addrTag = document.getElementById("addr-tag");
+  var addrPath = document.getElementById("addr-path");
+  var tip = document.getElementById("tip");
+  var modeButtons = [document.getElementById("mode-pc"), document.getElementById("mode-mobile")];
+
+  var mode = window.innerWidth >= 760 ? "pc" : "mobile";
+  var current = "";
+  var frame = null;
+
+  STEPS.forEach(function (step, index) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "step";
+    button.id = "step-" + step.key;
+    button.innerHTML = '<span class="num">' + (index + 1) + '</span><span class="label"></span>';
+    button.querySelector(".label").textContent = step.label;
+    button.addEventListener("click", function () { show(step.views[0].id); });
+    stepsEl.appendChild(button);
+    step.button = button;
+  });
+
+  function layout() {
+    if (!frame) return;
+    var size = SIZE[mode];
+    var box = viewport.clientWidth;
+    var scale = Math.min(1, box / size.w);
+    frame.style.width = size.w + "px";
+    frame.style.height = size.h + "px";
+    frame.style.transform = "scale(" + scale + ")";
+    frame.style.marginLeft = Math.max(0, (box - size.w * scale) / 2) + "px";
+    viewport.style.height = Math.round(size.h * scale) + "px";
+  }
+
+  function render(entry) {
+    STEPS.forEach(function (step) {
+      if (step === entry.step) step.button.setAttribute("aria-current", "step");
+      else step.button.removeAttribute("aria-current");
+    });
+    viewsEl.textContent = "";
+    if (entry.step.views.length > 1) {
+      entry.step.views.forEach(function (view) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.id = "view-" + view.id;
+        chip.textContent = view.name;
+        chip.setAttribute("aria-pressed", String(view === entry.view));
+        chip.addEventListener("click", function () { show(view.id); });
+        viewsEl.appendChild(chip);
+      });
+    }
+    addrTag.textContent = entry.view.tag || "예정 주소";
+    addrPath.textContent = entry.view.addr;
+    tip.innerHTML = entry.view.tip;
+    modeButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.getAttribute("data-mode") === mode)); });
+  }
+
+  function show(id) {
+    var entry = byId[id] || byId.login;
+    if (entry.view.id === current && frame) { render(entry); return; }
+    current = entry.view.id;
+    // 화면마다 새 틀을 쓴다 — 틀 안의 이동이 뒤로 가기 기록에 쌓이지 않는다
+    frame = document.createElement("iframe");
+    frame.title = entry.step.label + " 화면";
+    frame.src = "s-" + current + ".html";
+    viewport.textContent = "";
+    viewport.appendChild(frame);
+    render(entry);
+    layout();
+    if (window.location.hash.slice(1) !== current) {
+      try { window.location.hash = current; } catch (error) { /* 주소를 바꿀 수 없는 곳에서는 그대로 둔다 */ }
+    }
+  }
+
+  modeButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      mode = button.getAttribute("data-mode");
+      render(byId[current]);
+      layout();
+    });
+  });
+
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data || data.source !== "dinglab-preview" || !frame || event.source !== frame.contentWindow) return;
+    if (typeof data.go === "string" && byId[data.go]) show(data.go);
+  });
+  window.addEventListener("hashchange", function () {
+    var id = window.location.hash.slice(1);
+    if (byId[id] && id !== current) show(id);
+  });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(viewport);
+  else window.addEventListener("resize", layout);
+
+  show(window.location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

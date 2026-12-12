@@ -1,0 +1,35 @@
+/* 화면 파일들이 함께 쓰는 것 — 제품의 스타일(app-*.css) 위에 미리보기 안내만 더한다 */
+html, body { height: 100%; }
+
+.pv-note {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 2147483000;
+  max-width: min(92vw, 520px);
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.pv-note.pv-on { opacity: 1; transform: translate(-50%, 0); }
+.pv-note strong {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fbbf24;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-note { transition: none; }
+}
