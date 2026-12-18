@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DingLab 베타 미리보기</title>
+<title>OMIL LAB 베타 미리보기</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="DingLab 베타 미리보기. 로그인, 워크스페이스 선택, 서비스 런처, DingCrew 화면 틀을 순서대로 눌러 보는 클릭형 화면 시연 페이지다. 브라우저 창 모양의 틀 안에 실제로 그려진 화면이 PC와 모바일 폭으로 보이고, 버튼을 누르면 다음 화면으로 넘어간다. 데이터는 가상의 샘플이다. 프로토타입, 데모 사이트, 화면 미리보기라고도 부른다.">
+<meta name="claude:search" content="OMIL LAB 베타 미리보기. 로그인, 워크스페이스 선택, 서비스 런처, ReviewFlow 화면 틀을 순서대로 눌러 보는 클릭형 화면 시연 페이지다. 브라우저 창 모양의 틀 안에 실제로 그려진 화면이 PC와 모바일 폭으로 보이고, 버튼을 누르면 다음 화면으로 넘어간다. 데이터는 가상의 샘플이다. 프로토타입, 데모 사이트, 화면 미리보기라고도 부른다.">
 <style>
   /* 배치: 위에 한 줄 소개 → 번호가 붙은 화면 순서 → 브라우저 창 모양의 무대(제품 화면) → 되는 것 / 안 되는 것 두 칸 */
   :root {
@@ -137,7 +137,7 @@
 <body>
 <div class="wrap">
   <header class="masthead">
-    <h1 class="brand"><span>dinglab<i>.</i></span><span class="kind">베타 미리보기</span></h1>
+    <h1 class="brand"><span>OMIL LAB</span><span class="kind">베타 미리보기</span></h1>
     <p class="lede">지금까지 만든 화면을 실제로 그려지는 모습 그대로 눌러 볼 수 있습니다. 화면 속 이름과 수치는 모두 가상의 샘플이고, 로그인과 저장은 아직 연결되지 않았습니다.</p>
   </header>
 
@@ -168,7 +168,7 @@
         <li>로그인 화면, 정보가 맞지 않을 때와 로그아웃한 뒤의 안내</li>
         <li>소속된 워크스페이스 목록과 선택</li>
         <li>서비스 런처: 서비스 열기, 켜기와 확인, 준비 중 표시, 접근 권한이 없을 때의 안내</li>
-        <li>DingCrew의 화면 틀: 메뉴, 지표 카드, 캠페인 카드, 상태 배지, 표</li>
+        <li>ReviewFlow의 화면 틀: 메뉴, 지표 카드, 캠페인 카드, 상태 배지, 표</li>
         <li>PC와 모바일 폭에서의 배치</li>
       </ul>
     </div>
@@ -178,12 +178,12 @@
         <li>실제 로그인과 회원 가입</li>
         <li>입력한 내용의 저장</li>
         <li>워크스페이스 만들기, 사업자 등록, 구성원 초대 화면</li>
-        <li>DingCrew의 업무 기능: 클라이언트, 캠페인, 체험단, 청구와 정산</li>
+        <li>ReviewFlow의 업무 기능: 클라이언트, 캠페인, 체험단, 청구와 정산</li>
       </ul>
     </div>
   </section>
 
-  <footer>기준일 2026-12-13 · 화면 속 회사와 사람, 금액은 모두 가상의 샘플입니다.</footer>
+  <footer>기준일 2026-12-18 · 화면 속 회사와 사람, 금액은 모두 가상의 샘플입니다.</footer>
 </div>
 
 <script>
@@ -198,16 +198,16 @@
       { id: "select", name: "여러 곳에 소속", addr: "/select", tip: "<b>눌러 보기</b> 워크스페이스를 고르면 그곳의 서비스 런처로 갑니다. 고르는 곳마다 다음 화면이 다릅니다." }
     ] },
     { key: "launcher", label: "서비스 런처", views: [
-      { id: "launcher", name: "사용 중", addr: "/dingdong-studio", tip: "<b>눌러 보기</b> DingCrew의 열기를 누르면 DingCrew로 넘어갑니다. DingScout는 준비 중이라 켤 수 없습니다." },
+      { id: "launcher", name: "사용 중", addr: "/dingdong-studio", tip: "<b>눌러 보기</b> ReviewFlow의 열기를 누르면 ReviewFlow로 넘어갑니다. OMIL Scout는 준비 중이라 켤 수 없습니다." },
       { id: "launcher-w3", name: "처음 설정", addr: "/sample-commerce", tip: "<b>눌러 보기</b> 아직 켜지 않은 서비스는 소유자와 관리자가 켤 수 있습니다. 켜기를 눌러 보세요." },
       { id: "launcher-w3-confirm", name: "켜기 확인", addr: "/sample-commerce", tip: "<b>눌러 보기</b> 켜기 전에 한 번 확인합니다. 서비스 켜기나 취소를 눌러 보세요." },
       { id: "launcher-w3-enabled", name: "켠 뒤", addr: "/sample-commerce", tip: "서비스를 켜면 바로 열 수 있고, 켠 사람에게 그 서비스의 관리자 권한이 함께 생깁니다." },
       { id: "launcher-w2", name: "구성원", addr: "/long-name-workspace-sample-0123456789", tip: "접근 권한이 있는 구성원에게도 서비스가 열기로 보입니다. 이름이 긴 워크스페이스에서 줄이 어떻게 바뀌는지도 볼 수 있습니다." },
       { id: "launcher-w4", name: "접근 권한 없음", addr: "/sample-commerce-2", tip: "접근 권한이 없는 구성원에게는 열기 대신 안내가 보입니다." }
     ] },
-    { key: "crew", label: "DingCrew", views: [
-      { id: "crew", name: "화면 틀", addr: "DingCrew · /dingdong-studio", tip: "DingCrew 화면의 틀과 표, 카드의 모양을 보여 주는 디자인 미리보기입니다. 업무 기능은 아직 없습니다." },
-      { id: "crew-home", name: "지금의 홈", addr: "DingCrew · /", tag: "지금 있는 주소", tip: "지금 DingCrew에 들어가면 실제로 보이는 화면입니다. 로그인과 업무 기능이 연결되면 바뀝니다." }
+    { key: "crew", label: "ReviewFlow", views: [
+      { id: "crew", name: "화면 틀", addr: "ReviewFlow · /dingdong-studio", tip: "ReviewFlow 화면의 틀과 표, 카드의 모양을 보여 주는 디자인 미리보기입니다. 업무 기능은 아직 없습니다." },
+      { id: "crew-home", name: "지금의 홈", addr: "ReviewFlow · /", tag: "지금 있는 주소", tip: "지금 ReviewFlow에 들어가면 실제로 보이는 화면입니다. 로그인과 업무 기능이 연결되면 바뀝니다." }
     ] }
   ];
   var SIZE = { pc: { w: 1280, h: 800 }, mobile: { w: 390, h: 760 } };
